@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { background: #121212; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #1e1e1e; padding: 30px; border-radius: 15px; text-align: center; width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        textarea { width: 100%; height: 100px; background: #252525; border: 1px solid #333; color: white; border-radius: 10px; padding: 10px; margin-bottom: 20px; outline: none; }
+        button { background: #00FF7F; color: black; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; }
+        button:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Nutq Generatori</h2>
+        <textarea id="text" placeholder="Bu yerga biror narsa yozing..."></textarea>
+        <button onclick="speak()">O'QISHNI BOSHLASH</button>
+    </div>
+
+    <script>
+        function speak() {
+            const text = document.getElementById('text').value;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US'; // Inglizcha yoki ruscha qilsa ham bo'ladi
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
